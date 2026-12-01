@@ -1,7 +1,7 @@
-{
+{"author": "Abraham Mateo Aquino (sunset vibe) <@sunsetvibe>",
   "name": "express-mvc-starter",
   "version": "1.0.0",
-  "description": "CLI to generate Express MVC projects",
+  "description": "CLI para crear plantillas de API's para Express con JavaScript y TypeScript + MySql, Postgres o MongoDB",
   "type": "module",
   "bin": {
     "express-mvc-starter": "./bin/cli.js"
@@ -13,5 +13,17 @@
   ],
   "dependencies": {
     "@inquirer/prompts": "^8.8.1"
-  }
+  },
+  "keywords": [
+    "express",
+    "mvc",
+    "cli",
+    "javascript",
+    "typescript",
+    "mysql",
+    "postgresql",
+    "mongodb",
+    "api",
+    "starter"
+]
 }
