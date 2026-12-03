@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0c0b">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="express-mvc-starter: tu API Express con arquitectura MVC ya está generada. Configura el entorno y empieza a construir.">
+    <title>express-mvc-starter — Tu proyecto está listo</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c0b'/%3E%3Cpath d='M13 10l-5 6 5 6M19 10l5 6-5 6' fill='none' stroke='%23b9d7c9' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+    <!-- Iconos de interfaz y marcas. Trazo de 1.8 px, mismo lenguaje que aivote.tech. -->
+    <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <symbol id="i-code" viewBox="0 0 24 24">
+            <polyline points="16 18 22 12 16 6" />
+            <polyline points="8 6 2 12 8 18" />
+        </symbol>
+        <symbol id="i-arrow-up-right" viewBox="0 0 24 24">
+            <path d="M7 17 17 7" />
+            <path d="M7 7h10v10" />
+        </symbol>
+        <symbol id="i-external" viewBox="0 0 24 24">
+            <path d="M15 3h6v6" />
+            <path d="M10 14 21 3" />
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+        </symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24">
+            <rect width="14" height="14" x="8" y="8" rx="2" />
+            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+            <path d="M20 6 9 17l-5-5" />
+        </symbol>
+        <symbol id="i-layers" viewBox="0 0 24 24">
+            <path d="m12 2 9 5-9 5-9-5 9-5Z" />
+            <path d="m3 12 9 5 9-5" />
+            <path d="m3 17 9 5 9-5" />
+        </symbol>
+        <symbol id="i-terminal" viewBox="0 0 24 24">
+            <polyline points="4 17 10 11 4 5" />
+            <line x1="12" x2="20" y1="19" y2="19" />
+        </symbol>
+        <symbol id="i-globe" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+            <path d="M2 12h20" />
+        </symbol>
+        <symbol id="i-mysql" viewBox="0 0 24 24">
+            <path d="M16.405 5.501c-.115 0-.193.014-.274.033v.013h.014c.054.104.146.18.214.273.054.107.1.214.154.32l.014-.015c.094-.066.14-.172.14-.333-.04-.047-.046-.094-.08-.14-.04-.067-.126-.1-.18-.153zM5.77 18.695h-.927a50.854 50.854 0 00-.27-4.41h-.008l-1.41 4.41H2.45l-1.4-4.41h-.01a72.892 72.892 0 00-.195 4.41H0c.055-1.966.192-3.81.41-5.53h1.15l1.335 4.064h.008l1.347-4.064h1.095c.242 2.015.384 3.86.428 5.53zm4.017-4.08c-.378 2.045-.876 3.533-1.492 4.46-.482.716-1.01 1.073-1.583 1.073-.153 0-.34-.046-.566-.138v-.494c.11.017.24.026.386.026.268 0 .483-.075.647-.222.197-.18.295-.382.295-.605 0-.155-.077-.47-.23-.944L6.23 14.615h.91l.727 2.36c.164.536.233.91.205 1.123.4-1.064.678-2.227.835-3.483zm12.325 4.08h-2.63v-5.53h.885v4.85h1.745zm-3.32.135l-1.016-.5c.09-.076.177-.158.255-.25.433-.506.648-1.258.648-2.253 0-1.83-.718-2.746-2.155-2.746-.704 0-1.254.232-1.65.697-.43.508-.646 1.256-.646 2.245 0 .972.19 1.686.574 2.14.35.41.877.615 1.583.615.264 0 .506-.033.725-.098l1.325.772.36-.622zM15.5 17.588c-.225-.36-.337-.94-.337-1.736 0-1.393.424-2.09 1.27-2.09.443 0 .77.167.977.5.224.362.336.936.336 1.723 0 1.404-.424 2.108-1.27 2.108-.445 0-.77-.167-.978-.5zm-1.658-.425c0 .47-.172.856-.516 1.156-.344.3-.803.45-1.384.45-.543 0-1.064-.172-1.573-.515l.237-.476c.438.22.833.328 1.19.328.332 0 .593-.073.783-.22a.754.754 0 00.3-.615c0-.33-.23-.61-.648-.845-.388-.213-1.163-.657-1.163-.657-.422-.307-.632-.636-.632-1.177 0-.45.157-.81.47-1.085.315-.278.72-.415 1.22-.415.512 0 .98.136 1.4.41l-.213.476a2.726 2.726 0 00-1.064-.23c-.283 0-.502.068-.654.206a.685.685 0 00-.248.524c0 .328.234.61.666.85.393.215 1.187.67 1.187.67.433.305.648.63.648 1.168zm9.382-5.852c-.535-.014-.95.04-1.297.188-.1.04-.26.04-.274.167.055.053.063.14.11.214.08.134.218.313.346.407.14.11.28.216.427.31.26.16.555.255.81.416.145.094.293.213.44.313.073.05.12.14.214.172v-.02c-.046-.06-.06-.147-.105-.214-.067-.067-.134-.127-.2-.193a3.223 3.223 0 00-.695-.675c-.214-.146-.682-.35-.77-.595l-.013-.014c.146-.013.32-.066.46-.106.227-.06.435-.047.67-.106.106-.027.213-.06.32-.094v-.06c-.12-.12-.21-.283-.334-.395a8.867 8.867 0 00-1.104-.823c-.21-.134-.476-.22-.697-.334-.08-.04-.214-.06-.26-.127-.12-.146-.19-.34-.275-.514a17.69 17.69 0 01-.547-1.163c-.12-.262-.193-.523-.34-.763-.69-1.137-1.437-1.826-2.586-2.5-.247-.14-.543-.2-.856-.274-.167-.008-.334-.02-.5-.027-.11-.047-.216-.174-.31-.235-.38-.24-1.364-.76-1.644-.072-.18.434.267.862.422 1.082.115.153.26.328.34.5.047.116.06.235.107.356.106.294.207.622.347.897.073.14.153.287.247.413.054.073.146.107.167.227-.094.136-.1.334-.154.5-.24.757-.146 1.693.194 2.25.107.166.362.534.703.393.3-.12.234-.5.32-.835.02-.08.007-.133.048-.187v.015c.094.188.188.367.274.555.206.328.566.668.867.895.16.12.287.328.487.402v-.02h-.015c-.043-.058-.1-.086-.154-.133a3.445 3.445 0 01-.35-.4 8.76 8.76 0 01-.747-1.218c-.11-.21-.202-.436-.29-.643-.04-.08-.04-.2-.107-.24-.1.146-.247.273-.32.453-.127.288-.14.642-.188 1.01-.027.007-.014 0-.027.014-.214-.052-.287-.274-.367-.46-.2-.475-.233-1.238-.06-1.785.047-.14.247-.582.167-.716-.042-.127-.174-.2-.247-.303a2.478 2.478 0 01-.24-.427c-.16-.374-.24-.788-.414-1.162-.08-.173-.22-.354-.334-.513-.127-.18-.267-.307-.368-.52-.033-.073-.08-.194-.027-.274.014-.054.042-.075.094-.09.088-.072.335.022.422.062.247.1.455.194.662.334.094.066.195.193.315.226h.14c.214.047.455.014.655.073.355.114.675.28.962.46a5.953 5.953 0 012.085 2.286c.08.154.115.295.188.455.14.33.313.663.455.982.14.315.275.636.476.897.1.14.502.213.682.286.133.06.34.115.46.188.23.14.454.3.67.454.11.076.443.243.463.378z" />
+        </symbol>
+        <symbol id="i-node" viewBox="0 0 24 24">
+            <path d="M11.998 24c-.321 0-.641-.084-.922-.247l-2.936-1.737c-.438-.245-.224-.332-.08-.383.585-.203.703-.25 1.328-.604.065-.037.151-.023.219.017l2.256 1.339c.082.045.197.045.272 0l8.795-5.076c.082-.047.134-.141.134-.238V6.921c0-.099-.053-.192-.137-.242l-8.791-5.072c-.081-.047-.189-.047-.271 0L3.075 6.68c-.085.049-.139.145-.139.241v10.15c0 .097.054.189.139.235l2.409 1.392c1.307.654 2.108-.116 2.108-.89V7.787c0-.142.114-.253.256-.253h1.115c.139 0 .255.112.255.253v10.021c0 1.745-.95 2.745-2.604 2.745-.508 0-.909 0-2.026-.551L2.28 18.675c-.57-.329-.922-.945-.922-1.604V6.921c0-.659.353-1.275.922-1.603l8.795-5.082c.557-.315 1.296-.315 1.848 0l8.794 5.082c.57.329.924.944.924 1.603v10.15c0 .659-.354 1.273-.924 1.604l-8.794 5.078c-.28.163-.599.247-.925.247zM19.099 13.993c0-1.9-1.284-2.406-3.987-2.763-2.731-.361-3.009-.548-3.009-1.187 0-.528.235-1.233 2.258-1.233 1.807 0 2.473.389 2.747 1.607.024.115.129.199.247.199h1.141c.071 0 .138-.031.186-.081.048-.054.074-.123.067-.196-.177-2.098-1.571-3.076-4.388-3.076-2.508 0-4.004 1.058-4.004 2.833 0 1.925 1.488 2.457 3.895 2.695 2.88.282 3.103.703 3.103 1.269 0 .983-.789 1.402-2.642 1.402-2.327 0-2.839-.584-3.011-1.742-.02-.124-.126-.215-.253-.215h-1.137c-.141 0-.254.112-.254.253 0 1.482.806 3.248 4.655 3.248 2.78 0 4.378-1.097 4.378-3.014z" />
+        </symbol>
+        <symbol id="i-linkedin" viewBox="0 0 24 24">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+        </symbol>
+        <symbol id="i-instagram" viewBox="0 0 24 24">
+            <path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077" />
+        </symbol>
+        <symbol id="i-youtube" viewBox="0 0 24 24">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+        </symbol>
+        <symbol id="i-tiktok" viewBox="0 0 24 24">
+            <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.24 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
+        </symbol>
+        <symbol id="i-behance" viewBox="0 0 24 24">
+            <path d="M16.969 16.927a2.561 2.561 0 0 0 1.901.677 2.501 2.501 0 0 0 1.531-.475c.362-.235.636-.584.779-.99h2.585a5.091 5.091 0 0 1-1.9 2.896 5.292 5.292 0 0 1-3.091.88 5.839 5.839 0 0 1-2.284-.433 4.871 4.871 0 0 1-1.723-1.211 5.657 5.657 0 0 1-1.08-1.874 7.057 7.057 0 0 1-.383-2.393c-.005-.8.129-1.595.396-2.349a5.313 5.313 0 0 1 5.088-3.604 4.87 4.87 0 0 1 2.376.563c.661.362 1.231.87 1.668 1.485a6.2 6.2 0 0 1 .943 2.133c.194.821.263 1.666.205 2.508h-7.699c-.063.79.184 1.574.688 2.187ZM6.947 4.084a8.065 8.065 0 0 1 1.928.198 4.29 4.29 0 0 1 1.49.638c.418.303.748.711.958 1.182.241.579.357 1.203.341 1.83a3.506 3.506 0 0 1-.506 1.961 3.726 3.726 0 0 1-1.503 1.287 3.588 3.588 0 0 1 2.027 1.437c.464.747.697 1.615.67 2.494a4.593 4.593 0 0 1-.423 2.032 3.945 3.945 0 0 1-1.163 1.413 5.114 5.114 0 0 1-1.683.807 7.135 7.135 0 0 1-1.928.259H0V4.084h6.947Zm-.235 12.9c.308.004.616-.029.916-.099a2.18 2.18 0 0 0 .766-.332c.228-.158.411-.371.534-.619.142-.317.208-.663.191-1.009a2.08 2.08 0 0 0-.642-1.715 2.618 2.618 0 0 0-1.696-.505h-3.54v4.279h3.471Zm13.635-5.967a2.13 2.13 0 0 0-1.654-.619 2.336 2.336 0 0 0-1.163.259 2.474 2.474 0 0 0-.738.62 2.359 2.359 0 0 0-.396.792c-.074.239-.12.485-.137.734h4.769a3.239 3.239 0 0 0-.679-1.785l-.002-.001Zm-13.813-.648a2.254 2.254 0 0 0 1.423-.433c.399-.355.607-.88.56-1.413a1.916 1.916 0 0 0-.178-.891 1.298 1.298 0 0 0-.495-.533 1.851 1.851 0 0 0-.711-.274 3.966 3.966 0 0 0-.835-.073H3.241v3.631h3.293v-.014ZM21.62 5.122h-5.976v1.527h5.976V5.122Z" />
+        </symbol>
+    </svg>
+
+    <!-- Firma visual: cúpula tramada en canvas. Es el único gesto fuerte de la página. -->
+    <div class="horizon" aria-hidden="true">
+        <canvas id="horizon-canvas"></canvas>
+    </div>
+
+    <div class="page">
+        <header class="topbar">
+            <a class="brand" href="./" aria-label="express-mvc-starter, inicio">
+                <span class="brand-mark"><svg class="icon"><use href="#i-code" /></svg></span>
+                <span class="brand-name">express<span class="brand-name-soft">-mvc-starter</span></span>
+            </a>
+            <div class="topbar-meta">
+                <span class="version">v1.0.0</span>
+                <a class="topbar-link" href="https://sunsetvibe.dev" target="_blank" rel="noopener noreferrer">
+                    Sunset Vibe
+                    <svg class="icon icon--xs"><use href="#i-arrow-up-right" /></svg>
+                </a>
+            </div>
+        </header>
+
+        <main>
+            <section class="hero" aria-labelledby="hero-title">
+                <div class="hero-visual" aria-hidden="true">
+                    <div class="stack">
+                        <div class="plate plate--back">
+                            <span class="plate-icon plate-icon--mysql">
+                                <svg class="icon icon--fill"><use href="#i-mysql" /></svg>
+                            </span>
+                            <span class="plate-copy">
+                                <span class="plate-title">MySQL</span>
+                                <span class="plate-meta">pool de datos</span>
+                            </span>
+                        </div>
+                        <div class="plate plate--front">
+                            <span class="plate-icon plate-icon--express">ex</span>
+                            <span class="plate-copy">
+                                <span class="plate-title">Express</span>
+                                <span class="plate-meta">router + MVC</span>
+                            </span>
+                        </div>
+                        <span class="plate-chip">
+                            <svg class="icon"><use href="#i-code" /></svg>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="hero-status">
+                    <span class="live-dot" aria-hidden="true"></span>
+                    <span>Servidor local</span>
+                    <a href="http://localhost:3000" target="_blank" rel="noopener noreferrer">localhost:3000</a>
+                </div>
+
+                <h1 class="hero-title" id="hero-title">
+                    <span class="hero-title-line">Gracias por instalar</span>
+                    <span class="hero-title-name">express-mvc-starter</span>
+                </h1>
+
+                <p class="hero-description">
+                    Tu API Express con arquitectura MVC ya está generada. Configura el entorno,
+                    arranca el servidor y empieza a escribir tu primera ruta.
+                </p>
+
+                <div class="hero-command">
+                    <button class="command" type="button" data-copy="pnpm dev" aria-label="Copiar el comando pnpm dev">
+                        <span class="command-prompt" aria-hidden="true">$</span>
+                        <span class="command-text">pnpm dev</span>
+                        <span class="command-alt">o npm run dev</span>
+                        <span class="command-copy" aria-hidden="true">
+                            <svg class="icon icon--copy"><use href="#i-copy" /></svg>
+                            <svg class="icon icon--check"><use href="#i-check" /></svg>
+                        </span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="creator" aria-labelledby="creator-name">
+                <div class="creator-main">
+                    <div class="creator-person">
+                        <div class="avatar">
+                            <span class="avatar-fallback" aria-hidden="true">AM</span>
+                            <img src="https://unavatar.io/github/sunsetvibe" alt="Retrato de Abraham Mateo Aquino" width="72" height="72" loading="lazy" decoding="async" onerror="this.remove()">
+                        </div>
+                        <div class="creator-copy">
+                            <p class="creator-kicker">Creado por</p>
+                            <h2 id="creator-name">Abraham Mateo Aquino</h2>
+                            <p class="creator-alias">
+                                <a href="https://sunsetvibe.dev" target="_blank" rel="noopener noreferrer">Sunset Vibe</a>
+                            </p>
+                            <p class="creator-description">
+                                Diseña y mantiene este starter para que cada proyecto empiece
+                                con una base ordenada, sin repetir la misma configuración.
+                            </p>
+                        </div>
+                    </div>
+                    <a class="button" href="https://sunsetvibe.dev" target="_blank" rel="noopener noreferrer">
+                        <span>Visitar sunsetvibe.dev</span>
+                        <svg class="icon icon--xs"><use href="#i-arrow-up-right" /></svg>
+                    </a>
+                </div>
+
+                <div class="creator-social">
+                    <p class="social-title">Conecta con el proyecto</p>
+                    <div class="social-grid">
+                        <a class="social-link" style="--brand: #0a66c2" href="https://www.linkedin.com/in/abraham-mateo-aquino/" target="_blank" rel="noopener noreferrer">
+                            <svg class="icon icon--fill social-icon"><use href="#i-linkedin" /></svg>
+                            <span>LinkedIn</span>
+                            <svg class="icon icon--xs social-arrow"><use href="#i-arrow-up-right" /></svg>
+                        </a>
+                        <a class="social-link" style="--brand: #e4405f" href="https://www.instagram.com/sunset__vibe/" target="_blank" rel="noopener noreferrer">
+                            <svg class="icon icon--fill social-icon"><use href="#i-instagram" /></svg>
+                            <span>Instagram</span>
+                            <svg class="icon icon--xs social-arrow"><use href="#i-arrow-up-right" /></svg>
+                        </a>
+                        <a class="social-link" style="--brand: #ff3b30" href="https://www.youtube.com/@ProjectSunny13" target="_blank" rel="noopener noreferrer">
+                            <svg class="icon icon--fill social-icon"><use href="#i-youtube" /></svg>
+                            <span>YouTube</span>
+                            <svg class="icon icon--xs social-arrow"><use href="#i-arrow-up-right" /></svg>
+                        </a>
+                        <a class="social-link" style="--brand: #e8ebe8" href="https://www.tiktok.com/@sunsetvibe_" target="_blank" rel="noopener noreferrer">
+                            <svg class="icon icon--fill social-icon"><use href="#i-tiktok" /></svg>
+                            <span>TikTok</span>
+                            <svg class="icon icon--xs social-arrow"><use href="#i-arrow-up-right" /></svg>
+                        </a>
+                        <a class="social-link" style="--brand: #4b77ff" href="https://www.behance.net/SunsetVibe" target="_blank" rel="noopener noreferrer">
+                            <svg class="icon icon--fill social-icon"><use href="#i-behance" /></svg>
+                            <span>Behance</span>
+                            <svg class="icon icon--xs social-arrow"><use href="#i-arrow-up-right" /></svg>
+                        </a>
+                        <a class="social-link" style="--brand: #b9d7c9" href="https://sunsetvibe.dev" target="_blank" rel="noopener noreferrer">
+                            <svg class="icon social-icon"><use href="#i-globe" /></svg>
+                            <span>sunsetvibe.dev</span>
+                            <svg class="icon icon--xs social-arrow"><use href="#i-arrow-up-right" /></svg>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="workflow" aria-label="Configuración y primeros pasos">
+                <div class="workflow-col">
+                    <header class="section-head">
+                        <div class="section-title">
+                            <svg class="icon"><use href="#i-layers" /></svg>
+                            <h2>Stack configurado</h2>
+                        </div>
+                        <span class="section-meta">3 piezas</span>
+                    </header>
+
+                    <div class="panel stack-panel">
+                        <div class="tech-row">
+                            <span class="tech-badge tech-badge--express">ex</span>
+                            <div class="tech-copy">
+                                <h3>Express.js</h3>
+                                <p>Servidor HTTP y router</p>
+                            </div>
+                            <span class="state"><span class="state-dot" aria-hidden="true"></span>Listo</span>
+                        </div>
+                        <div class="tech-row">
+                            <span class="tech-badge tech-badge--mysql">
+                                <svg class="icon icon--fill"><use href="#i-mysql" /></svg>
+                            </span>
+                            <div class="tech-copy">
+                                <h3>MySQL2</h3>
+                                <p>Pool de conexiones</p>
+                            </div>
+                            <span class="state"><span class="state-dot" aria-hidden="true"></span>Conectado</span>
+                        </div>
+                        <div class="tech-row">
+                            <span class="tech-badge tech-badge--mvc">
+                                <svg class="icon"><use href="#i-layers" /></svg>
+                            </span>
+                            <div class="tech-copy">
+                                <h3>Patrón MVC</h3>
+                                <p>Controladores, modelos y rutas</p>
+                            </div>
+                            <span class="state state--muted">Modular</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="workflow-col workflow-col--wide">
+                    <header class="section-head">
+                        <div class="section-title">
+                            <svg class="icon"><use href="#i-terminal" /></svg>
+                            <h2>Primeros pasos</h2>
+                        </div>
+                        <span class="section-meta">3 pasos</span>
+                    </header>
+
+                    <div class="panel steps-panel">
+                        <div class="step">
+                            <span class="step-num">01</span>
+                            <div class="step-copy">
+                                <div class="step-head">
+                                    <h3>Configura el entorno</h3>
+                                    <button class="code-copy" type="button" data-copy="cp .env.example .env" aria-label="Copiar el comando cp .env.example .env">
+                                        <code>cp .env.example .env</code>
+                                        <svg class="icon icon--copy"><use href="#i-copy" /></svg>
+                                        <svg class="icon icon--check"><use href="#i-check" /></svg>
+                                    </button>
+                                </div>
+                                <p>Duplica el archivo de ejemplo y completa las credenciales de tu base de datos.</p>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <span class="step-num">02</span>
+                            <div class="step-copy">
+                                <div class="step-head">
+                                    <h3>Construye tu primera ruta</h3>
+                                </div>
+                                <p>Controladores, modelos y rutas ya viven separados dentro de <code class="inline-code">src/</code>.</p>
+                                <div class="step-tags" aria-label="Carpetas principales">
+                                    <code>controllers</code>
+                                    <code>models</code>
+                                    <code>routes</code>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <span class="step-num">03</span>
+                            <div class="step-copy">
+                                <div class="step-head">
+                                    <h3>Comprueba la conexión</h3>
+                                    <div class="endpoint">
+                                        <span class="method">GET</span>
+                                        <code>/api/health</code>
+                                        <a href="/api/health" target="_blank" rel="noopener noreferrer">
+                                            Abrir
+                                            <svg class="icon icon--xs"><use href="#i-arrow-up-right" /></svg>
+                                        </a>
+                                    </div>
+                                </div>
+                                <p>Verifica que el servidor y la base de datos responden antes de seguir.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="docs" aria-labelledby="docs-title">
+                <div class="docs-copy">
+                    <h2 id="docs-title">Documentación</h2>
+                    <p>La referencia oficial de cada pieza del stack, sin rodeos.</p>
+                </div>
+                <div class="docs-links">
+                    <a class="docs-link" href="https://expressjs.com/" target="_blank" rel="noopener noreferrer">
+                        <span class="docs-mark">ex</span>
+                        <span>
+                            <strong>Express</strong>
+                            <small>Guía y API</small>
+                        </span>
+                        <svg class="icon icon--xs"><use href="#i-external" /></svg>
+                    </a>
+                    <a class="docs-link" href="https://nodejs.org/docs/latest/api/" target="_blank" rel="noopener noreferrer">
+                        <span class="docs-mark docs-mark--node">
+                            <svg class="icon icon--fill"><use href="#i-node" /></svg>
+                        </span>
+                        <span>
+                            <strong>Node.js</strong>
+                            <small>API y runtime</small>
+                        </span>
+                        <svg class="icon icon--xs"><use href="#i-external" /></svg>
+                    </a>
+                    <a class="docs-link" href="https://dev.mysql.com/doc/" target="_blank" rel="noopener noreferrer">
+                        <span class="docs-mark docs-mark--mysql">
+                            <svg class="icon icon--fill"><use href="#i-mysql" /></svg>
+                        </span>
+                        <span>
+                            <strong>MySQL</strong>
+                            <small>Referencia</small>
+                        </span>
+                        <svg class="icon icon--xs"><use href="#i-external" /></svg>
+                    </a>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <span>© 2026 Abraham Mateo Aquino</span>
+            <div class="footer-meta">
+                <a href="https://unavatar.io" target="_blank" rel="noopener noreferrer">Avatares por unavatar.io</a>
+                <span class="footer-sep" aria-hidden="true"></span>
+                <span>express-mvc-starter v1.0.0</span>
+            </div>
+        </footer>
+    </div>
+
+    <p class="sr-only" id="copy-status" aria-live="polite"></p>
+
+    <script>
+        (function () {
+            var canvas = document.getElementById('horizon-canvas');
+            var ctx = canvas && canvas.getContext('2d');
+
+            // Matriz de Bayer 8x8: convierte el degradado en trama, no en un glow plano.
+            var BAYER = [
+                0, 32, 8, 40, 2, 34, 10, 42,
+                48, 16, 56, 24, 50, 18, 58, 26,
+                12, 44, 4, 36, 14, 46, 6, 38,
+                60, 28, 52, 20, 62, 30, 54, 22,
+                3, 35, 11, 43, 1, 33, 9, 41,
+                51, 19, 59, 27, 49, 17, 57, 25,
+                15, 47, 7, 39, 13, 45, 5, 37,
+                63, 31, 55, 23, 61, 29, 53, 21
+            ];
+            var CELL = 3;
+
+            function mix(a, b, t) {
+                return a + (b - a) * t;
+            }
+
+            function drawHorizon() {
+                if (!canvas || !ctx) return;
+
+                var rect = canvas.getBoundingClientRect();
+                var width = rect.width;
+                var height = rect.height;
+                if (!width || !height) return;
+
+                var cols = Math.ceil(width / CELL);
+                var rows = Math.ceil(height / CELL);
+                canvas.width = cols;
+                canvas.height = rows;
+
+                var image = ctx.createImageData(cols, rows);
+                var pixels = image.data;
+                var cx = width / 2;
+                var radius = width < 600 ? width * 0.58 : width < 1000 ? width * 0.40 : Math.min(width * 0.30, 430);
+                var cy = radius + 4;
+
+                for (var y = 0; y < rows; y++) {
+                    for (var x = 0; x < cols; x++) {
+                        var px = x * CELL + CELL / 2;
+                        var py = y * CELL + CELL / 2;
+                        var dx = px - cx;
+                        var dy = py - cy;
+                        var distance = Math.sqrt(dx * dx + dy * dy);
+                        var index = (y * cols + x) * 4;
+                        var bayer = (BAYER[(y & 7) * 8 + (x & 7)] + 0.5) / 64;
+
+                        // Polvo fuera de la cúpula: rompe el borde duro.
+                        if (distance > radius) {
+                            var spray = 1 - (distance - radius) / (radius * 0.09);
+                            if (spray > 0 && Math.random() < spray * 0.06) {
+                                pixels[index] = 74;
+                                pixels[index + 1] = 112;
+                                pixels[index + 2] = 104;
+                                pixels[index + 3] = Math.round(255 * spray * 0.35);
+                            }
+                            continue;
+                        }
+
+                        // La luz entra desde el borde de la cúpula y se apaga hacia dentro.
+                        var inward = (radius - distance) / (radius * 0.66);
+                        var value = Math.pow(Math.max(0, 1 - inward), 0.72);
+                        var rim = Math.exp(-Math.pow((radius - distance) / (radius * 0.045), 2));
+                        var vertical = Math.max(0, 1 - Math.pow(py / (height * 0.92), 1.25));
+                        value = (value * 0.62 + rim * 0.55) * vertical;
+                        if (value <= 0.06) continue;
+
+                        var grain = (Math.random() - 0.5) * 0.18;
+                        if (value + grain <= bayer) continue;
+
+                        var r, g, b;
+                        if (value > 0.62) {
+                            var t = Math.min(1, (value - 0.62) / 0.38);
+                            r = mix(132, 200, t);
+                            g = mix(188, 232, t);
+                            b = mix(176, 222, t);
+                        } else {
+                            var u = Math.min(1, value / 0.62);
+                            r = mix(32, 132, u);
+                            g = mix(62, 188, u);
+                            b = mix(56, 176, u);
+                        }
+
+                        pixels[index] = Math.round(r);
+                        pixels[index + 1] = Math.round(g);
+                        pixels[index + 2] = Math.round(b);
+                        pixels[index + 3] = Math.round(255 * Math.min(1, 0.25 + value * 0.85));
+                    }
+                }
+
+                ctx.putImageData(image, 0, 0);
+            }
+
+            drawHorizon();
+
+            var resizeTimer;
+            window.addEventListener('resize', function () {
+                window.clearTimeout(resizeTimer);
+                resizeTimer = window.setTimeout(drawHorizon, 150);
+            });
+
+            // Copiar comandos con confirmación visual y fallback para file://.
+            var copyStatus = document.getElementById('copy-status');
+
+            function writeClipboard(text) {
+                if (navigator.clipboard && window.isSecureContext) {
+                    return navigator.clipboard.writeText(text);
+                }
+                return new Promise(function (resolve, reject) {
+                    var area = document.createElement('textarea');
+                    area.value = text;
+                    area.setAttribute('readonly', '');
+                    area.style.position = 'fixed';
+                    area.style.opacity = '0';
+                    document.body.appendChild(area);
+                    area.select();
+                    var copied = false;
+                    try {
+                        copied = document.execCommand('copy');
+                    } catch (error) {
+                        copied = false;
+                    }
+                    document.body.removeChild(area);
+                    copied ? resolve() : reject(new Error('copy-failed'));
+                });
+            }
+
+            document.querySelectorAll('[data-copy]').forEach(function (button) {
+                button.addEventListener('click', function () {
+                    var text = button.getAttribute('data-copy');
+                    writeClipboard(text).then(function () {
+                        button.classList.add('is-copied');
+                        if (copyStatus) copyStatus.textContent = 'Copiado: ' + text;
+                        window.setTimeout(function () {
+                            button.classList.remove('is-copied');
+                        }, 1800);
+                    }).catch(function () {
+                        if (copyStatus) copyStatus.textContent = 'No se pudo copiar. Selecciona el texto manualmente.';
+                    });
+                });
+            });
+        }());
+    </script>
+</body>
+
+</html>

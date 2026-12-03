@@ -1,4 +1,5 @@
-{"author": "Abraham Mateo Aquino (sunset vibe) <@sunsetvibe>",
+{
+  "author": "Abraham Mateo Aquino (sunset vibe) <@sunsetvibe>",
   "name": "express-mvc-starter",
   "version": "1.0.0",
   "description": "CLI para crear plantillas de API's para Express con JavaScript y TypeScript + MySql, Postgres o MongoDB",
@@ -9,10 +10,13 @@
   "files": [
     "bin",
     "src",
-    "templates"
+    "templates",
+    "templates/**/.env",
+    "templates/**/.gitignore"
   ],
   "dependencies": {
-    "@inquirer/prompts": "^8.8.1"
+    "@inquirer/prompts": "^8.8.1",
+    "open": "^11.0.4"
   },
   "keywords": [
     "express",
@@ -25,5 +29,5 @@
     "mongodb",
     "api",
     "starter"
-]
+  ]
 }

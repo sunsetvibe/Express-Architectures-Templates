@@ -1,4 +1,6 @@
+
 import { spawn } from 'node:child_process';
+import open from 'open';
 
 // Detectar el gestor de paquetes
 const detectPackageManager = () => {
@@ -12,7 +14,6 @@ const detectPackageManager = () => {
 };
 
 // Ejecutar un comando externo
-
 const runCommand = (command, args, cwd) => {
     return new Promise((resolve, reject) => {
         const isWindows = process.platform === 'win32';
@@ -47,6 +48,78 @@ const runCommand = (command, args, cwd) => {
     });
 };
 
+// Iniciar servidor y abrir navegador cuando esté listo
+const startDevelopmentServer = (packageManager, projectPath) => {
+    return new Promise((resolve, reject) => {
+        const isWindows = process.platform === 'win32';
+
+        const childProcess = isWindows
+            ? spawn(
+                process.env.ComSpec || 'cmd.exe',
+                ['/d', '/s', '/c', `${packageManager} run dev`],
+                {
+                    cwd: projectPath,
+                    stdio: ['inherit', 'pipe', 'pipe'],
+                    shell: false,
+                }
+            )
+            : spawn(packageManager, ['run', 'dev'], {
+                cwd: projectPath,
+                stdio: ['inherit', 'pipe', 'pipe'],
+                shell: false,
+            });
+
+        let browserOpened = false;
+        let outputBuffer = '';
+
+        const handleOutput = (data, stream) => {
+            const output = data.toString();
+
+            stream.write(output);
+
+            if (browserOpened) return;
+
+            outputBuffer += output;
+            outputBuffer = outputBuffer.slice(-2000);
+
+            const match = outputBuffer.match(
+                /Servidor ejecutándose en (https?:\/\/[^\s]+)/i
+            );
+
+            if (match) {
+                browserOpened = true;
+
+                open(match[1])
+                    .catch((error) => {
+                        console.error(
+                            '\nNo se pudo abrir el navegador:',
+                            error.message
+                        );
+                    });
+            }
+        };
+
+        childProcess.stdout.on('data', (data) => {
+            handleOutput(data, process.stdout);
+        });
+
+        childProcess.stderr.on('data', (data) => {
+            handleOutput(data, process.stderr);
+        });
+
+        childProcess.on('error', reject);
+
+        childProcess.on('close', (code) => {
+            if (code === 0) {
+                resolve();
+            } else {
+                reject(
+                    new Error(`El servidor terminó con código ${code}`)
+                );
+            }
+        });
+    });
+};
 
 // Instalar dependencias
 export const installDependencies = async (
@@ -54,7 +127,6 @@ export const installDependencies = async (
     language,
     database
 ) => {
-
     const packageManager = detectPackageManager();
 
     // Dependencias principales
@@ -93,11 +165,11 @@ export const installDependencies = async (
     console.log(`\nGestor de paquetes: ${packageManager}`);
     console.log('\nInstalando dependencias...');
 
-    // Instalar dependencias principales
     const installCommand = packageManager === 'pnpm'
         ? 'add'
         : 'install';
 
+    // Instalar dependencias principales
     await runCommand(
         packageManager,
         [installCommand, ...dependencies],
@@ -106,7 +178,6 @@ export const installDependencies = async (
 
     // Instalar dependencias de desarrollo
     if (devDependencies.length > 0) {
-
         const devFlag = packageManager === 'pnpm'
             ? '-D'
             : '--save-dev';
@@ -119,4 +190,7 @@ export const installDependencies = async (
     }
 
     console.log('\n¡Dependencias instaladas correctamente!');
+    console.log('\nIniciando servidor de desarrollo...\n');
+
+    await startDevelopmentServer(packageManager, projectPath);
 };

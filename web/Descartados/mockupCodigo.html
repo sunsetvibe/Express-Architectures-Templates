@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html class="dark scroll-smooth" lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>express-mvc-starter — ¡Gracias por instalar! | Sunset Vibe</title>
+    <!-- Tailwind CSS CDN con plugins -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Geist', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'Fira Code', 'monospace']
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            400: '#a78bfa',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            glow: '#6366f1'
+                        },
+                        surface: {
+                            dark: '#0a0b10',
+                            card: '#12141d',
+                            border: 'rgba(255, 255, 255, 0.08)',
+                            hover: 'rgba(255, 255, 255, 0.03)'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- BEGIN: Stylesheets -->
+    <style data-purpose="base-layout">
+        @import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+        body {
+            background-color: #090a0f;
+            color: #e2e8f0;
+            font-family: 'Geist', sans-serif;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.18) 0%, transparent 55%),
+                radial-gradient(circle at 10% 25%, rgba(56, 189, 248, 0.09) 0%, transparent 40%),
+                radial-gradient(circle at 90% 70%, rgba(139, 92, 246, 0.08) 0%, transparent 45%);
+        }
+
+        /* Ambient glow elements */
+        .hero-glow {
+            position: absolute;
+            top: -120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 700px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.25) 0%, rgba(56, 189, 248, 0.1) 40%, transparent 70%);
+            filter: blur(80px);
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+    <style data-purpose="custom-animations">
+        @keyframes floatLayerTop {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotateX(48deg) rotateZ(-30deg);
+            }
+
+            50% {
+                transform: translateY(-10px) rotateX(48deg) rotateZ(-30deg);
+            }
+        }
+
+        @keyframes floatLayerMid {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotateX(48deg) rotateZ(-30deg);
+            }
+
+            50% {
+                transform: translateY(-5px) rotateX(48deg) rotateZ(-30deg);
+            }
+        }
+
+        .layer-top {
+            animation: floatLayerTop 5s ease-in-out infinite;
+            transform-style: preserve-3d;
+        }
+
+        .layer-mid {
+            animation: floatLayerMid 6s ease-in-out infinite 0.7s;
+            transform-style: preserve-3d;
+        }
+
+        .glass-card {
+            background: rgba(18, 20, 30, 0.75);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(167, 139, 250, 0.3);
+            box-shadow: 0 10px 30px -10px rgba(124, 58, 237, 0.2);
+        }
+
+        .neon-pill {
+            box-shadow: 0 0 18px -4px rgba(139, 92, 246, 0.4);
+        }
+    </style>
+    <!-- END: Stylesheets -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
+        data-snapdom="injected-import">
+</head>
+
+<body class="min-h-screen flex flex-col selection:bg-purple-500 selection:text-white antialiased relative">
+    <!-- Glow Background Effect -->
+    <div aria-hidden="true" class="hero-glow"></div>
+    <!-- BEGIN: MainHeader -->
+    <!-- END: MainHeader -->
+    <!-- BEGIN: MainContent -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-10 pb-20 relative z-10">
+        <!-- BEGIN: HeroSection -->
+        <section class="text-center pt-8 pb-14 flex flex-col items-center" data-purpose="hero-banner" id="hero">
+            <!-- 3D Layer Stack Illustration (Estilo Vite Isometric layers) -->
+            <div class="relative w-64 h-52 mb-6 flex items-center justify-center perspective-[900px]"
+                data-purpose="isometric-stack-illustration">
+                <!-- Capa Inferior: MySQL / Base de datos -->
+                <div
+                    class="absolute w-44 h-28 rounded-2xl bg-gradient-to-br from-indigo-950/90 to-purple-900/60 border border-indigo-500/40 shadow-2xl shadow-indigo-600/30 flex items-center justify-center translate-y-12 rotate-[-12deg] layer-mid">
+                    <div class="flex items-center gap-2">
+                        <!-- MySQL SVG Icon -->
+                        <svg class="w-7 h-7 text-sky-400 drop-shadow-[0_0_8px_rgba(56,189,248,0.6)]" fill="none"
+                            stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                        </svg>
+                        <span class="text-[11px] font-mono font-semibold tracking-wider text-sky-200">MYSQL DB</span>
+                    </div>
+                </div>
+                <!-- Capa Intermedia: Express.js Engine -->
+                <div
+                    class="absolute w-48 h-30 rounded-2xl bg-[#141624]/90 border border-purple-500/50 shadow-2xl shadow-purple-500/40 flex items-center justify-center -translate-y-1 layer-top backdrop-blur-md">
+                    <div class="flex items-center gap-2.5">
+                        <!-- Express / Fast Lightning SVG -->
+                        <div
+                            class="w-8 h-8 rounded-lg bg-gradient-to-tr from-purple-500 to-indigo-500 p-0.5 flex items-center justify-center">
+                            <span class="font-black text-xs text-white">ex</span>
+                        </div>
+                        <span class="text-xs font-mono font-semibold text-purple-200">EXPRESS MVC</span>
+                    </div>
+                </div>
+                <!-- Capa Flotante Superior: Node.js / JavaScript Core -->
+                <div
+                    class="absolute -top-3 w-16 h-16 rounded-xl bg-gradient-to-br from-purple-500/20 via-sky-500/10 to-transparent border border-white/20 backdrop-blur-lg flex items-center justify-center shadow-lg shadow-purple-900/50 hover:scale-110 transition-transform">
+                    <svg class="w-8 h-8 text-amber-300 drop-shadow-[0_0_10px_rgba(252,211,77,0.7)]" fill="currentColor"
+                        viewBox="0 0 24 24">
+                        <path
+                            d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.2l6.8 3.8v7.9L12 19.8l-6.8-3.9V8L12 4.2zM7.5 14.5c.3 1 .9 1.7 2 2 1.3.4 2.5-.2 2.9-1.3.3-.9.1-1.6-.7-2.1l-.8-.5c-.6-.4-.9-.7-.7-1.3.2-.6.7-.9 1.4-.8.7.1 1.1.5 1.3 1.1l1.2-.6c-.3-1-.9-1.6-2.1-1.7-1.2-.1-2.2.5-2.5 1.5-.2.8.1 1.5.8 2l.8.5c.6.4.8.7.6 1.2-.2.5-.7.7-1.3.6-.8-.1-1.3-.7-1.4-1.3l-1.5.7z">
+                        </path>
+                    </svg>
+                </div>
+            </div>
+            <!-- Badge de Estado Localhost -->
+            <div
+                class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-card border border-purple-500/30 text-xs font-mono text-slate-300 mb-6 neon-pill">
+                <span class="relative flex h-2 w-2">
+                    <span
+                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                </span>
+                <span>Localhost activo en</span>
+                <a class="text-purple-300 hover:text-white underline underline-offset-2" href="http://localhost:3000"
+                    target="_blank">http://localhost:3000</a>
+            </div>
+            <!-- Títulos Principales -->
+            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white mb-4 leading-tight">
+                ¡Gracias por usar <br class="hidden sm:inline">
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-indigo-300 to-sky-400">
+                    express-mvc-starter
+                </span>!
+            </h1>
+            <p class="max-w-2xl text-slate-400 text-base sm:text-lg mb-8 leading-relaxed">
+                Tu arquitectura MVC en Node.js, Express y MySQL está completamente instalada, optimizada y lista para
+                construir APIs REST modernas y robustas.
+            </p>
+            <!-- Botón de Acción Rápida y Contador estilo Vite -->
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <div
+                    class="inline-flex items-center px-4 py-2 rounded-lg bg-white/[0.05] border border-white/10 font-mono text-sm text-slate-300">
+                    <span class="text-purple-400 mr-2">$</span>
+                    <span class="text-white">src/app.js</span>
+                    <span class="ml-2 text-xs text-slate-500 border-l border-white/10 pl-2">ENTRYPOINT</span>
+                </div>
+
+            </div>
+        </section>
+        <!-- END: HeroSection -->
+        <!-- BEGIN: CreatorSpotlight -->
+        <section class="mb-14" data-purpose="creator-profile">
+            <div class="glass-card rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+                <!-- Ambient subtle glow behind creator card -->
+                <div
+                    class="absolute -right-20 -bottom-20 w-64 h-64 bg-purple-600/10 rounded-full blur-3xl pointer-events-none">
+                </div>
+                <div class="flex flex-col lg:flex-row items-center justify-between gap-8">
+                    <!-- Avatar e Info del Autor -->
+                    <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
+                        <div class="relative">
+                            <div
+                                class="w-20 h-20 rounded-2xl bg-gradient-to-br from-purple-500 via-indigo-600 to-pink-500 p-[2px] shadow-lg shadow-purple-500/25">
+                                <div
+                                    class="w-full h-full bg-[#0e101a] rounded-[14px] flex items-center justify-center overflow-hidden">
+                                    <span
+                                        class="text-2xl font-black bg-gradient-to-r from-purple-300 to-indigo-200 bg-clip-text text-transparent">SV</span>
+                                </div>
+                            </div>
+                            <span
+                                class="absolute -bottom-1 -right-1 px-1.5 py-0.5 bg-purple-600 text-[10px] font-bold text-white rounded-md uppercase tracking-wider">
+                                DEV
+                            </span>
+                        </div>
+                        <div>
+                            <div
+                                class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-500/10 text-purple-300 text-xs font-medium border border-purple-500/20 mb-1.5">
+                                <svg class="w-3 h-3 text-purple-400" fill="currentColor" viewBox="0 0 20 20">
+                                    <path clip-rule="evenodd"
+                                        d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"
+                                        fill-rule="evenodd"></path>
+                                </svg>
+                                <span>Creador del paquete</span>
+                            </div>
+                            <h2 class="text-xl sm:text-2xl font-bold text-white">Abraham Mateo Aquino <span
+                                    class="text-sm font-normal text-purple-300 ml-1.5 font-mono">(Sunset Vibe)</span>
+                            </h2>
+                            <p class="text-sm text-slate-400 mt-1 max-w-md">
+                                Desarrollado con dedicación para acelerar el inicio de proyectos backend con buenas
+                                prácticas MVC, seguridad y rendimiento.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Botón de Conexión -->
+                    <div class="flex items-center">
+                        <a class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-medium text-sm flex items-center gap-2 shadow-lg shadow-purple-600/30 transition-all hover:scale-105 active:scale-95"
+                            href="https://sunsetvibe.dev" rel="noopener noreferrer" target="_blank">
+                            <span>Visitar sunsetvibe.dev</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round"
+                                    stroke-width="2"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <!-- Social Media Grid estilo aivote (Pills interactivas con SVG) -->
+                <div class="mt-8 pt-6 border-t border-white/[0.08]">
+                    <p class="text-xs uppercase font-mono tracking-widest text-slate-400 mb-4 text-center sm:text-left">
+                        Conecta en redes &amp; Apoya el proyecto
+                    </p>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+                        <!-- LinkedIn -->
+                        <a class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/[0.03] hover:bg-[#0077b5]/15 border border-white/5 hover:border-[#0077b5]/40 text-slate-300 hover:text-white transition-all group"
+                            href="https://linkedin.com" rel="noopener noreferrer" target="_blank">
+                            <svg class="w-4 h-4 text-[#0077b5] group-hover:scale-110 transition-transform"
+                                fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z">
+                                </path>
+                            </svg>
+                            <span class="text-xs font-medium">LinkedIn</span>
+                        </a>
+                        <!-- Instagram -->
+                        <a class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/[0.03] hover:bg-pink-500/15 border border-white/5 hover:border-pink-500/40 text-slate-300 hover:text-white transition-all group"
+                            href="https://instagram.com" rel="noopener noreferrer" target="_blank">
+                            <svg class="w-4 h-4 text-pink-400 group-hover:scale-110 transition-transform"
+                                fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z">
+                                </path>
+                            </svg>
+                            <span class="text-xs font-medium">Instagram</span>
+                        </a>
+                        <!-- YouTube -->
+                        <a class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/[0.03] hover:bg-red-500/15 border border-white/5 hover:border-red-500/40 text-slate-300 hover:text-white transition-all group"
+                            href="https://youtube.com" rel="noopener noreferrer" target="_blank">
+                            <svg class="w-4 h-4 text-red-500 group-hover:scale-110 transition-transform"
+                                fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z">
+                                </path>
+                            </svg>
+                            <span class="text-xs font-medium">YouTube</span>
+                        </a>
+                        <!-- TikTok -->
+                        <a class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/[0.03] hover:bg-teal-500/15 border border-white/5 hover:border-teal-500/40 text-slate-300 hover:text-white transition-all group"
+                            href="https://tiktok.com" rel="noopener noreferrer" target="_blank">
+                            <svg class="w-4 h-4 text-teal-400 group-hover:scale-110 transition-transform"
+                                fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.24 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z">
+                                </path>
+                            </svg>
+                            <span class="text-xs font-medium">TikTok</span>
+                        </a>
+                        <!-- Behance -->
+                        <a class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/[0.03] hover:bg-[#1769ff]/15 border border-white/5 hover:border-[#1769ff]/40 text-slate-300 hover:text-white transition-all group"
+                            href="https://behance.net" rel="noopener noreferrer" target="_blank">
+                            <svg class="w-4 h-4 text-blue-500 group-hover:scale-110 transition-transform"
+                                fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M22 7h-7v-2h7v2zm1.726 10c-.442 1.297-2.029 3-4.971 3-3.457 0-5.755-2.5-5.755-6 0-3.649 2.457-6 5.755-6 3.559 0 5.438 2.529 5.176 6.309h-8.081c.074 1.641 1.22 2.691 2.925 2.691 1.44 0 2.298-.77 2.637-1.474l2.314 1.474zm-7.851-4.609h5.188c-.086-1.473-1.082-2.391-2.56-2.391-1.583 0-2.493.918-2.628 2.391zm-9.875 7.609h-6v-16h6.536c2.721 0 4.464 1.34 4.464 3.738 0 1.547-.84 2.766-2.146 3.391 1.701.551 2.61 1.945 2.61 3.791 0 3.125-2.295 5.08-5.464 5.08zm-3.5-9.391h2.909c1.371 0 2.129-.633 2.129-1.854 0-1.127-.758-1.755-2.129-1.755h-2.909v3.609zm0 6.391h3.197c1.549 0 2.414-.775 2.414-2.107 0-1.428-.865-2.284-2.414-2.284h-3.197v4.391z">
+                                </path>
+                            </svg>
+                            <span class="text-xs font-medium">Behance</span>
+                        </a>
+                        <!-- Portfolio Web -->
+                        <a class="flex items-center gap-2.5 p-2.5 rounded-xl bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20 hover:border-purple-500/40 text-purple-300 hover:text-white transition-all group"
+                            href="https://sunsetvibe.dev" rel="noopener noreferrer" target="_blank">
+                            <svg class="w-4 h-4 text-purple-400 group-hover:scale-110 transition-transform" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10" stroke-width="2"></circle>
+                                <path
+                                    d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+                                    stroke-width="2"></path>
+                            </svg>
+                            <span class="text-xs font-semibold">sunsetvibe.dev</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- END: CreatorSpotlight -->
+        <!-- BEGIN: TechStackSection -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8" data-purpose="main-workflow-grid">
+            <div class="lg:col-span-4 flex flex-col h-full">
+                <div class="flex items-center justify-between px-1 mb-3">
+                    <div class="flex items-center gap-2"><svg class="w-4 h-4 text-purple-400" fill="none"
+                            stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <rect height="18" rx="2" width="18" x="3" y="3"></rect>
+                            <path d="m9 12 2 2 4-4"></path>
+                        </svg>
+                        <h2 class="text-base font-bold text-white tracking-tight">Stack Configurado</h2>
+                    </div><span
+                        class="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-500/10 text-purple-300 border border-purple-500/20">3
+                        NÚCLEOS</span>
+                </div>
+                <div class="glass-card rounded-2xl p-5 flex-1 flex flex-col justify-between gap-3">
+                    <div
+                        class="flex items-center justify-between p-3 rounded-xl bg-white/[0.02] border border-white/5 hover:border-purple-500/30 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-8 h-8 rounded-lg bg-neutral-900 border border-white/10 flex items-center justify-center font-bold text-xs text-white">
+                                ex</div>
+                            <div>
+                                <h4 class="text-xs font-semibold text-white leading-tight">Express.js</h4>
+                                <p class="text-[11px] text-slate-400 font-mono">Servidor HTTP &amp; Router</p>
+                            </div>
+                        </div><span
+                            class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Listo</span>
+                    </div>
+                    <div
+                        class="flex items-center justify-between p-3 rounded-xl bg-white/[0.02] border border-white/5 hover:border-sky-500/30 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-8 h-8 rounded-lg bg-sky-950/40 border border-sky-500/20 flex items-center justify-center text-sky-400">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
+                                    viewBox="0 0 24 24">
+                                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                                    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                                </svg></div>
+                            <div>
+                                <h4 class="text-xs font-semibold text-white leading-tight">MySQL2</h4>
+                                <p class="text-[11px] text-slate-400 font-mono">Pool de Conexiones</p>
+                            </div>
+                        </div><span
+                            class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-500/10 text-sky-400 border border-sky-500/20">Conectado</span>
+                    </div>
+                    <div
+                        class="flex items-center justify-between p-3 rounded-xl bg-white/[0.02] border border-white/5 hover:border-purple-500/30 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-8 h-8 rounded-lg bg-purple-950/40 border border-purple-500/20 flex items-center justify-center text-purple-400">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
+                                    viewBox="0 0 24 24">
+                                    <path
+                                        d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z">
+                                    </path>
+                                </svg></div>
+                            <div>
+                                <h4 class="text-xs font-semibold text-white leading-tight">Patrón MVC</h4>
+                                <p class="text-[11px] text-slate-400 font-mono">Estructura Modular</p>
+                            </div>
+                        </div><span
+                            class="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-500/10 text-purple-400 border border-purple-500/20">Modular</span>
+                    </div>
+                </div>
+            </div>
+            <div class="lg:col-span-8 flex flex-col h-full">
+                <div class="flex items-center justify-between px-1 mb-3">
+                    <div class="flex items-center gap-2"><svg class="w-4 h-4 text-sky-400" fill="none"
+                            stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                        </svg>
+                        <h2 class="text-base font-bold text-white tracking-tight">Primeros Pasos con tu Proyecto</h2>
+                    </div><span class="text-[11px] text-slate-400 font-mono">3 Pasos Esenciales</span>
+                </div>
+                <div
+                    class="glass-card rounded-2xl p-5 flex-1 flex flex-col justify-between divide-y divide-white/[0.08]">
+                    <div class="pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-start gap-3">
+                            <div
+                                class="w-7 h-7 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center font-mono font-bold text-xs text-purple-400 shrink-0 mt-0.5">
+                                01</div>
+                            <div>
+                                <h3 class="text-xs font-semibold text-white mb-0.5">Configurar Variables de Entorno</h3>
+                                <p class="text-xs text-slate-400">Define las credenciales de desarrollo en el archivo
+                                    <code class="text-purple-300 font-mono text-[11px]"
+                                        style="--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / 0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; --tw-text-opacity: 1; color: rgb(216, 180, 254);">.env</code>
+                                    &nbsp;</p>
+                            </div>
+                        </div>
+                        <div
+                            class="px-2.5 py-1 rounded bg-[#07080c] border border-white/10 font-mono text-[11px] text-emerald-400 shrink-0 self-start sm:self-center">
+                            cp .env.example .env</div>
+                    </div>
+                    <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-start gap-3">
+                            <div
+                                class="w-7 h-7 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center font-mono font-bold text-xs text-indigo-400 shrink-0 mt-0.5">
+                                02</div>
+                            <div>
+                                <h3 class="text-xs font-semibold text-white mb-0.5">Estructura de Código en src/</h3>
+                                <p class="text-xs text-slate-400">Tus controladores, modelos, rutas y middlewares
+                                    residen organizados bajo la carpeta <code
+                                        class="text-indigo-300 font-mono text-[11px]">src/</code>. Sientete libre de
+                                    modificarlas a tu gusto</p>
+                            </div>
+                        </div>
+                        <div
+                            class="font-mono text-[11px] text-slate-400 shrink-0 flex items-center gap-2 self-start sm:self-center">
+                            <span class="px-2 py-0.5 rounded bg-white/5 border border-white/5">controllers</span><span
+                                class="px-2 py-0.5 rounded bg-white/5 border border-white/5">models</span><span
+                                class="px-2 py-0.5 rounded bg-white/5 border border-white/5">routes</span></div>
+                    </div>
+                    <div class="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-start gap-3">
+                            <div
+                                class="w-7 h-7 rounded-lg bg-sky-500/10 border border-sky-500/30 flex items-center justify-center font-mono font-bold text-xs text-sky-400 shrink-0 mt-0.5">
+                                03</div>
+                            <div>
+                                <div class="flex items-center gap-2 mb-0.5">
+                                    <h3 class="text-xs font-semibold text-white">Comprobar Health Check</h3><span
+                                        class="inline-flex items-center gap-1 font-mono text-[10px] text-emerald-400"><span
+                                            class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>GET
+                                        /api/health</span>
+                                </div>
+                                <p class="text-xs text-slate-400">Verifica la respuesta en vivo de tu servidor local.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 shrink-0 self-start sm:self-center"><span
+                                class="font-mono text-xs text-slate-400 hidden sm:inline">http://localhost:3000/api/health</span><button
+                                class="px-3.5 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-medium transition cursor-pointer active:scale-95 shadow shadow-purple-600/30"
+                                id="test-api-btn">Probar Endpoint</button></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- END: TechStackSection -->
+        <!-- BEGIN: OnboardingSteps -->
+        <!-- END: OnboardingSteps -->
+        <!-- BEGIN: OfficialResources -->
+        <div class="glass-card rounded-2xl p-6 sm:p-7 mb-10 border border-white/10"
+            data-purpose="unified-docs-community-panel">
+            <div class="flex flex-col items-center text-center max-w-xl mx-auto">
+                <div class="flex items-center justify-center gap-2 text-purple-400 mb-2"><svg class="w-4 h-4"
+                        fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path>
+                        <path d="M6 6h10"></path>
+                        <path d="M6 10h10"></path>
+                    </svg>
+                    <h3 class="text-base font-bold text-white">Documentación Oficial</h3>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed mb-5">Para mayor aprendeizaje y compresión,
+                    visita&nbsp; la documentación oficial de las tecnologias seleccionadas para esta implementación</p>
+                <div class="flex flex-wrap justify-center gap-3"><a
+                        class="px-3.5 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-medium text-slate-300 hover:text-white transition flex items-center gap-1.5 border border-white/5"
+                        href="https://expressjs.com" rel="noopener noreferrer" target="_blank"><span>Express
+                            Docs</span><svg class="w-3 h-3 text-slate-500" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14">
+                            </path>
+                        </svg></a><a
+                        class="px-3.5 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-medium text-slate-300 hover:text-white transition flex items-center gap-1.5 border border-white/5"
+                        href="https://nodejs.org" rel="noopener noreferrer" target="_blank"><span>Node.js API</span><svg
+                            class="w-3 h-3 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14">
+                            </path>
+                        </svg></a><a
+                        class="px-3.5 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-medium text-slate-300 hover:text-white transition flex items-center gap-1.5 border border-white/5"
+                        href="https://dev.mysql.com/doc/" rel="noopener noreferrer" target="_blank"><span>MySQL
+                            Ref</span><svg class="w-3 h-3 text-slate-500" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14">
+                            </path>
+                        </svg></a></div>
+            </div>
+        </div>
+        <!-- END: OfficialResources -->
+    </main>
+    <!-- END: MainContent -->
+    <!-- BEGIN: MainFooter -->
+    <footer class="border-t border-white/[0.05] py-6 text-center text-xs text-slate-500 font-mono relative z-10"
+        data-purpose="site-footer">© 2026 Abraham Mateo Aquino · <span
+            class="text-purple-400">express-mvc-starter</span></footer>
+    <!-- END: MainFooter -->
+    <!-- BEGIN: InteractiveScripts -->
+    <!-- Script para la interacción del contador estilo Vite -->
+    <script data-purpose="counter-handler">
+        let count = 0;
+        const counterBtn = document.getElementById('counter-btn');
+        const counterValue = document.getElementById('counter-value');
+
+        if (counterBtn && counterValue) {
+            counterBtn.addEventListener('click', () => {
+                count++;
+                counterValue.textContent = count;
+
+                // Micro feedback visual
+                counterBtn.classList.add('ring-2', 'ring-purple-400');
+                setTimeout(() => {
+                    counterBtn.classList.remove('ring-2', 'ring-purple-400');
+                }, 150);
+            });
+        }
+    </script>
+    <!-- Script para copiado al portapapeles con feedback accesible -->
+    <script data-purpose="clipboard-actions">
+        const copyInstallBtn = document.getElementById('copy-install-btn');
+        const installLabel = document.getElementById('install-label');
+        const copyScriptBtn = document.getElementById('copy-script-command');
+
+        function copyTextToClipboard(text, elementToUpdate, originalText) {
+            navigator.clipboard.writeText(text).then(() => {
+                elementToUpdate.textContent = '¡Copiado!';
+                elementToUpdate.classList.add('text-emerald-400');
+
+                setTimeout(() => {
+                    elementToUpdate.textContent = originalText;
+                    elementToUpdate.classList.remove('text-emerald-400');
+                }, 2000);
+            }).catch(err => {
+                console.error('Error al copiar: ', err);
+            });
+        }
+
+        if (copyInstallBtn && installLabel) {
+            copyInstallBtn.addEventListener('click', () => {
+                copyTextToClipboard('npx express-mvc-starter my-app', installLabel, 'npx express-mvc-starter');
+            });
+        }
+
+        if (copyScriptBtn) {
+            const originalScriptText = copyScriptBtn.textContent.trim();
+            copyScriptBtn.addEventListener('click', () => {
+                copyTextToClipboard(originalScriptText, copyScriptBtn, originalScriptText);
+            });
+        }
+    </script>
+    <!-- Script para simular prueba de endpoint API -->
+    <script data-purpose="endpoint-tester">
+        const testApiBtn = document.getElementById('test-api-btn');
+        const responseBox = document.getElementById('api-response-box');
+
+        if (testApiBtn && responseBox) {
+            testApiBtn.addEventListener('click', () => {
+                testApiBtn.textContent = 'Enviando...';
+                testApiBtn.classList.add('opacity-50');
+
+                setTimeout(() => {
+                    const timestamp = new Date().toLocaleTimeString();
+                    responseBox.innerHTML = `
+            <span class="text-slate-400">// Respuesta recibida a las ${timestamp}:</span> 
+            <span class="font-bold text-emerald-400">200 OK (3ms)</span>
+            <div class="truncate text-slate-300 mt-1">{"message":"¡Servidor Express MVC activo!","db":"connected","env":"development"}</div>
+          `;
+                    testApiBtn.textContent = 'Probado ✓';
+                    testApiBtn.classList.remove('opacity-50');
+
+                    setTimeout(() => {
+                        testApiBtn.textContent = 'Probar';
+                    }, 3000);
+                }, 400);
+            });
+        }
+    </script>
+    <!-- END: InteractiveScripts -->
+
+
+</body>
+
+</html>

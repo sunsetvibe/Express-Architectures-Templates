@@ -51,6 +51,7 @@ export const createProject = async (projectName, language, database) => {
     // Copiar la plantilla
     await cp(templatePath, projectPath, {
         recursive: true,
+        filter: (source) => path.basename(source) !== '.npmignore',
     });
 
     console.log(`\nProyecto "${projectName}" creado correctamente.`);

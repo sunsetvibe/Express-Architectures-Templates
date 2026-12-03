@@ -1,0 +1,30 @@
+# Dependencias
+node_modules/
+
+# Git
+.git/
+.gitignore
+
+#web
+web/
+
+#variables de entorno
+!templates/**/.env
+!templates/**/.gitignore
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Archivos del sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Cobertura y temporales
+coverage/
+.nyc_output/
+*.tmp
+*.bak
