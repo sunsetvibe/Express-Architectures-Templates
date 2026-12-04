@@ -2,7 +2,7 @@
   "author": "Abraham Mateo Aquino (sunset vibe) <@sunsetvibe>",
   "name": "express-mvc-starter",
   "version": "1.0.0",
-  "description": "CLI para crear plantillas de API's para Express con JavaScript y TypeScript + MySql, Postgres o MongoDB",
+  "description": "CLI para generar plantillas de APIs con Express usando JavaScript o TypeScript y MySQL, PostgreSQL o MongoDB",
   "type": "module",
   "bin": {
     "express-mvc-starter": "./bin/cli.js"
