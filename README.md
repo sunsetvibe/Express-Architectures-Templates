@@ -1,10 +1,12 @@
-# Express MVC Starter
+# Express Arch Templates
 
-CLI para generar plantillas de proyectos de API REST con el framework **Express**, utilizando una arquitectura MVC y permitiendo elegir entre JavaScript o TypeScript y diferentes sistemas de bases de datos.
+CLI para generar plantillas de proyectos Backend con el framework **Express** con soporte para JavaScript o TypeScript y diferentes sistemas de bases de datos, utilizando una arquitectura de software de preferencia.
+
+Su diseño está orientado a incorporar distintas arquitecturas de software y ampliar las opciones de generación progresivamente
 
 ## Características
 
-- Generación de plantillas para proyectos con arquitectura MVC.
+- Generación de plantillas para proyectos con diversas arquitecturas.
 - Soporte para JavaScript y TypeScript.
 - Tres opciones de base de datos:
   - MySQL
@@ -16,14 +18,14 @@ CLI para generar plantillas de proyectos de API REST con el framework **Express*
 
 ## Tecnologías
 
-| Área           | Tecnologías                |
-| -------------- | -------------------------- |
-| Backend        | Node.js, Express           |
-| Lenguajes      | JavaScript, TypeScript     |
-| Bases de datos | MySQL, PostgreSQL, MongoDB |
-| MySQL          | mysql2                     |
-| PostgreSQL     | pg                         |
-| MongoDB        | Mongoose                   |
+| Área                  | Tecnologías                |
+| --------------------- | -------------------------- |
+| Backend               | Node.js, Express           |
+| Lenguajes             | JavaScript, TypeScript     |
+| Bases de datos        | MySQL, PostgreSQL, MongoDB |
+| Conexión a MySQL      | mysql2                     |
+| Conexión a PostgreSQL | pg                         |
+| Conexión a MongoDB    | Mongoose                   |
 
 ## Requisitos
 
@@ -37,19 +39,19 @@ No necesitas instalar el CLI como dependencia de tu proyecto. Puedes ejecutarlo 
 ### Con npm
 
 ```bash
-npx express-mvc-starter mi-proyecto
+npx express-arch-templates mi-proyecto
 ```
 
 ### Con pnpm
 
 ```bash
-pnpm dlx express-mvc-starter mi-proyecto
+pnpm dlx express-arch-templates mi-proyecto
 ```
 
-También puedes ejecutar el comando sin especificar un nombre e ingresarlo una vez que el CLI haya iniciado:
+También puedes iniciar el CLI sin especificar un nombre e ingresarlo una vez que el CLI haya iniciado:
 
 ```bash
-npx express-mvc-starter
+npx express-arch-templates
 ```
 
 ## Selección de tecnologías
@@ -125,6 +127,14 @@ pnpm run dev
 
 El servidor se ejecutará en el puerto configurado y se abrirá automáticamente en el navegador.
 
-## Licencia
+## Desarrollo del proyecto
 
-Actualmente, este proyecto no declara una licencia de código abierto.
+Express Architectures Templates está concebido para crecer a través de la incorporación progresiva de nuevas arquitecturas y configuraciones de backend.
+
+Las opciones disponibles dependerán de las plantillas implementadas en cada versión.
+
+## Derechos de autor
+
+Copyright © 2026 Abraham Mateo Aquino. All rights reserved.
+
+Este proyecto no cuenta actualmente con una licencia que conceda permisos de redistribución, modificación o uso comercial.

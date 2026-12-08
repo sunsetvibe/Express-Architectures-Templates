@@ -10,7 +10,7 @@ let projectName = process.argv[2];
 if (!projectName) {
 
     let name = await input({
-        message: '¿Cuál es el ombre de tu proyecto?',
+        message: '¿Cuál es el nombre de tu proyecto?',
         validate: (valor) => valor.trim().length > 0 || 'El nombre es obligatorio',
     });
 
@@ -20,7 +20,7 @@ if (!projectName) {
 
 
 
-console.log('\nExpress MVC Starter');
+console.log('\nExpress Architectures Templates');
 console.log('Generador de proyectos Express\n');
 
 const language = await selectLanguage();
