@@ -4,6 +4,28 @@ CLI para generar plantillas de proyectos Backend con el framework **Express** co
 
 Su diseño está orientado a incorporar distintas arquitecturas de software y ampliar las opciones de generación progresivamente
 
+## Uso
+
+No necesitas instalar el CLI como dependencia de tu proyecto. Puedes ejecutarlo directamente mediante `npx` o `pnpm dlx`.
+
+### Con npm
+
+```bash
+npx express-arch-templates mi-proyecto
+```
+
+### Con pnpm
+
+```bash
+pnpm dlx express-arch-templates mi-proyecto
+```
+
+También puedes iniciar el CLI sin especificar un nombre e ingresarlo una vez que el CLI haya iniciado:
+
+```bash
+npx express-arch-templates
+```
+
 ## Características
 
 - Generación de plantillas para proyectos con diversas arquitecturas.
@@ -31,28 +53,6 @@ Su diseño está orientado a incorporar distintas arquitecturas de software y am
 
 - [Node.js](https://nodejs.org/)
 - [npm](https://www.npmjs.com/) o [pnpm](https://pnpm.io/)
-
-## Uso
-
-No necesitas instalar el CLI como dependencia de tu proyecto. Puedes ejecutarlo directamente mediante `npx` o `pnpm dlx`.
-
-### Con npm
-
-```bash
-npx express-arch-templates mi-proyecto
-```
-
-### Con pnpm
-
-```bash
-pnpm dlx express-arch-templates mi-proyecto
-```
-
-También puedes iniciar el CLI sin especificar un nombre e ingresarlo una vez que el CLI haya iniciado:
-
-```bash
-npx express-arch-templates
-```
 
 ## Selección de tecnologías
 
