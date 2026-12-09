@@ -1,7 +1,7 @@
 {
   "author": "Abraham Mateo Aquino (Sunset Vibe)",
   "name": "express-arch-templates",
-  "version": "1.0.2",
+  "version": "1.0.1",
   "description": "CLI para generar plantillas de APIs con Express usando JavaScript o TypeScript y MySQL, PostgreSQL o MongoDB",
   "license": "UNLICENSED",
   "type": "module",
