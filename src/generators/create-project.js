@@ -1,5 +1,5 @@
 
-import { cp, access } from 'node:fs/promises';
+import { cp, access, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -7,6 +7,31 @@ import { fileURLToPath } from 'node:url';
 const packageRoot = fileURLToPath(
     new URL('../../', import.meta.url)
 );
+
+const utf8Bom = Buffer.from([0xef, 0xbb, 0xbf]);
+
+const removeUtf8Bom = async (directory) => {
+    const entries = await readdir(directory, { withFileTypes: true });
+
+    for (const entry of entries) {
+        const entryPath = path.join(directory, entry.name);
+
+        if (entry.isDirectory()) {
+            await removeUtf8Bom(entryPath);
+            continue;
+        }
+
+        if (!entry.isFile()) {
+            continue;
+        }
+
+        const content = await readFile(entryPath);
+
+        if (content.subarray(0, utf8Bom.length).equals(utf8Bom)) {
+            await writeFile(entryPath, content.subarray(utf8Bom.length));
+        }
+    }
+};
 
 export const createProject = async (projectName, language, database) => {
 
@@ -53,6 +78,8 @@ export const createProject = async (projectName, language, database) => {
         recursive: true,
         filter: (source) => path.basename(source) !== '.npmignore',
     });
+
+    await removeUtf8Bom(projectPath);
 
     console.log(`\nProyecto "${projectName}" creado correctamente.`);
 
